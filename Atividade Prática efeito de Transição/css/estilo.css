@@ -1,0 +1,61 @@
+/* Layout do Corpo */
+body {
+    font-size: 20px;
+    background-image: url(../img/fundo4.jpg);
+    background-size: cover; /* Faz a imagem cobrir toda a área */
+    background-position: center; /* Centraliza a imagem */
+    background-repeat: no-repeat; /* Evita a repetição da imagem */
+    display: flex;
+    justify-content: center; /* Centraliza o conteúdo horizontalmente */
+    align-items: center; /* Centraliza o conteúdo verticalmente */
+    height: 100vh; /* Altura da tela inteira */
+    margin: 0; /* Remove margens padrão */
+}
+
+/* Container de Imagens */
+.container {
+    position: relative; /* Permite o posicionamento absoluto das imagens */
+}
+
+/* Esconde o checkbox (botão invisível para o usuário) */
+.toggle-checkbox {
+    display: none; /* Oculta o checkbox */
+}
+
+/* Estilos para a Ferrari vermelha lateral */
+#img-vermelha {
+    width: 400px; /* Definindo largura */
+    border-radius: 19px; /* Arredondando os cantos */
+    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out, border 0.4s ease-in-out, box-shadow 0.4s ease-in-out; /* Transição suave */
+    border: 5px solid transparent; /* Borda inicial invisível */
+    max-width: 100%; /* Garantir responsividade */
+}
+
+/* Estilos para a Ferrari vermelha frente */
+#img-frente {
+    width: 400px; /* Definindo largura */
+    border-radius: 15px; /* Arredondando os cantos */
+    opacity: 0; /* Inicialmente invisível */
+    position: absolute; /* Sobrepondo a imagem vermelha */
+    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out, border 0.4s ease-in-out, box-shadow 0.4s ease-in-out; /* Transição suave */
+    border: 5px solid transparent; /* Borda inicial invisível */
+    max-width: 100%; /* Garantir responsividade */
+}
+
+/* Quando o checkbox é ativado (após o clique) */
+.toggle-checkbox:checked + label #img-vermelha {
+    opacity: 0; /* Esconde a Ferrari vermelha */
+    transform: scale(0.9); /* Diminui a Ferrari vermelha antes de desaparecer */
+    border: 3px solid #ffffff; /* Borda branca ao desaparecer */
+}
+
+.toggle-checkbox:checked + label #img-frente {
+    opacity: 1; /* Mostra a Ferrari vermelha frente */
+    transform: scale(1); /* Retorna ao tamanho original */
+    border: 0px solid #ffffff; /* Borda branca na imagem após ser selecionada */
+}
+
+/* Efeitos de Hover para Interatividade */
+label:hover #img-vermelha, 
+label:hover #img-frente {
+    transform: scale(1.05);} /* A
